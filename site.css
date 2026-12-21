@@ -220,26 +220,26 @@ img {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  border: 0;
+  padding: 9px 15px;
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-input);
   color: var(--color-leaf-deep);
+  background: var(--color-paper-2);
   font-size: var(--text-sm);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--color-rule);
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
-  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease;
+}
+
+.text-link {
+  background: var(--color-rose-soft);
+  color: var(--color-rose-deep);
+  border-color: #e7bdc9;
 }
 
 .text-link:hover,
 .text-button:hover {
-  color: var(--color-rose-deep);
-  text-decoration-color: currentColor;
-}
-
-.text-button {
-  padding: var(--space-xs);
-  background: transparent;
+  border-color: currentColor;
 }
 
 main {
@@ -1622,7 +1622,7 @@ main {
   font-size: var(--text-sm);
   font-weight: 700;
   overflow-wrap: break-word;
-  text-decoration-color: var(--color-inverse-rule-strong);
+  text-decoration: none;
 }
 
 .visit-contact a:hover {
@@ -1678,9 +1678,11 @@ main {
 }
 
 .footer-bottom a {
-  padding-block: var(--space-sm);
+  padding: 10px 12px;
+  border: 1px solid var(--color-inverse-rule-strong);
+  border-radius: var(--radius-input);
   color: inherit;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 .floating-whatsapp {
@@ -2031,7 +2033,7 @@ main {
     padding: var(--space-xs);
     gap: var(--space-xs);
     border: none;
-    text-underline-offset: 4px;
+    text-decoration: none;
   }
 
   .proof-strip__item:nth-child(2) {
@@ -2086,10 +2088,25 @@ main {
     margin: 0;
   }
 
+  .catalog-section .section-heading {
+    gap: var(--space-sm);
+  }
+
+  .catalog-section .section-intro {
+    font-size: 1rem;
+  }
+
+  .catalog-meta {
+    margin-top: var(--space-sm);
+  }
+
   .catalog-tools {
     align-items: stretch;
     flex-direction: column;
-    margin-top: var(--space-xl);
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    border: none;
+    padding: 0;
   }
 
   .category-tabs {
@@ -2100,6 +2117,8 @@ main {
 
   .category-chip {
     justify-content: center;
+    border-radius: var(--radius-input);
+    border-color: var(--color-rule-2);
     min-height: 44px;
     padding-inline: var(--space-sm);
   }
@@ -2136,10 +2155,10 @@ main {
   }
 
   .step-actions .button--outline-dark {
-    border-color: transparent;
-    padding-inline: var(--space-xs);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    padding-inline: var(--space-sm);
+    text-decoration: none;
+    background: var(--color-paper-2);
+    border-color: var(--color-rule-2);
   }
 
   .step-panel {
@@ -2181,7 +2200,7 @@ main {
 
   .product-photo {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
   }
 
   .product-info {
@@ -2191,7 +2210,7 @@ main {
 
   .product-actions {
     align-items: center;
-    gap: var(--space-3xs);
+    gap: var(--space-xs);
   }
 
   .gallery-grid {
@@ -2269,7 +2288,11 @@ main {
 @media (max-width: 34rem) {
   .product-actions .text-button {
     white-space: nowrap;
-    padding-inline: 0;
+    padding-inline: var(--space-xs);
+  }
+
+  .product-photo img {
+    object-fit: cover;
   }
 
   .product-tag {
@@ -2323,6 +2346,48 @@ main {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3xs);
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick-view[open],
+  .mobile-menu[open] .mobile-menu__panel,
+  .filter-disclosure[open] .filter-panel,
+  .step-panel:not([hidden]) {
+    animation: reveal-panel 220ms var(--ease-out);
+  }
+
+  .favorite-button.is-saved .icon {
+    animation: save-flower 320ms var(--ease-out);
+  }
+
+  .category-chip {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 140ms ease;
+  }
+
+  .category-chip:active,
+  .text-button:active,
+  .text-link:active {
+    transform: scale(.97);
+  }
+
+  .text-link .icon {
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .text-link:is(:hover, :focus-visible) .icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes reveal-panel {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes save-flower {
+  0% { transform: scale(.85); }
+  48% { transform: scale(1.22); }
+  100% { transform: scale(1); }
 }
 
 @media (forced-colors: active) {
