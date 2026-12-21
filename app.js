@@ -539,7 +539,8 @@ if (personalizer) {
   function renderOrderSummary() {
     const order = readOrder();
     summary.replaceChildren();
-    addSummaryRow("Arreglo", `${order.product.dataset.title}, ${order.product.dataset.price} (referencia)`);
+    const price = Number(order.product.dataset.priceValue).toLocaleString("es-CR");
+    addSummaryRow("Arreglo", `${order.product.dataset.title} · ₡${price}`);
     addSummaryRow("Tu idea", order.request || "Consultar opciones con la floristería");
     addSummaryRow("Fecha", formatDeliveryDate(order.date));
     addSummaryRow("Zona", order.area);
@@ -551,6 +552,10 @@ if (personalizer) {
     if (liveSummary.hidden) return;
 
     const order = readOrder();
+    const photo = liveSummary.querySelector("[data-preview-photo]");
+    const source = order.product?.querySelector(".product-photo img");
+    photo.hidden = !source;
+    if (source) photo.src = source.currentSrc || source.src;
     const details = order.product ? [order.product.dataset.title] : [];
     if (order.date) details.push(`Fecha ${formatDeliveryDate(order.date)}`);
     if (order.area) details.push(order.area);

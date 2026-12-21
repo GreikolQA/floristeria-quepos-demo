@@ -375,8 +375,8 @@
 <section class="customizer-section section-pad" id="personaliza" aria-labelledby="customizer-title">
         <div class="page-wrap customizer-layout">
           <div class="customizer-intro">
-            <h2 id="customizer-title" class="section-title section-title--light">Armemos <span class="title-accent title-accent--light">tu arreglo.</span></h2>
-            <p class="section-intro section-intro--light">Elegí las flores y contanos qué querés cambiar.</p>
+            <h2 id="customizer-title" class="section-title">Un arreglo <span class="title-accent">a tu gusto</span></h2>
+            <p class="section-intro">Elegí una foto y contanos qué flores o colores preferís.</p>
           </div>
 
           <form class="customizer" data-personalizer aria-labelledby="personalizer-heading">
@@ -395,40 +395,41 @@
             </ol>
 
             <div class="live-order-preview" hidden data-live-summary>
-              <span class="live-order-preview__label">Tu selección</span>
-              <span class="live-order-preview__text" data-live-summary-text>Elegí un arreglo del catálogo para comenzar.</span>
+              <img data-preview-photo alt="" width="48" height="64" />
+              <div><span class="live-order-preview__label">Tu selección</span>
+              <span class="live-order-preview__text" data-live-summary-text></span></div>
             </div>
 
             <fieldset class="step-panel" data-step-panel="0">
               <legend class="visually-hidden">Paso 1: arreglo</legend>
-              <h4 class="step-title" tabindex="-1" data-step-heading>Elegí un arreglo</h4>
-              <p class="form-hint">Usalo como punto de partida para tu pedido.</p>
+              <h4 class="step-title" tabindex="-1" data-step-heading>¿Cuál te gusta?</h4>
+              <p class="form-hint">Los precios son de referencia.</p>
               <div class="product-choice-grid">
-                <label class="product-choice"><input type="radio" name="product" value="ramo-3-rosas" required /><span class="product-choice__card"><img src="./assets/whatsapp-item-01-480.webp" width="360" height="480" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Ramo 3 rosas</strong><span>CRC 10,500.00 (referencia)</span></span></span></label>
-                <label class="product-choice"><input type="radio" name="product" value="arreglo-6-rosas-peluche" /><span class="product-choice__card"><img src="./assets/whatsapp-item-02.webp" width="736" height="1308" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Arreglo 6 rosas + peluche</strong><span>CRC 35,500.00 (referencia)</span></span></span></label>
-                <label class="product-choice"><input type="radio" name="product" value="arreglo-5-rosas-3-girasoles" /><span class="product-choice__card"><img src="./assets/whatsapp-item-03-480.webp" width="360" height="480" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Arreglo 5 rosas + 3 girasoles</strong><span>CRC 32,500.00 (referencia)</span></span></span></label>
-                <label class="product-choice"><input type="radio" name="product" value="ramo-3-girasoles" /><span class="product-choice__card"><img src="./assets/whatsapp-item-04-480.webp" width="270" height="480" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Ramo 3 girasoles</strong><span>CRC 10,500.00 (referencia)</span></span></span></label>
+                <label class="product-choice"><input type="radio" name="product" value="ramo-3-rosas" required /><span class="product-choice__card"><img src="./assets/whatsapp-item-01-480.webp" width="360" height="480" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Ramo 3 rosas</strong><span>₡10 500</span></span></span></label>
+                <label class="product-choice"><input type="radio" name="product" value="arreglo-6-rosas-peluche" /><span class="product-choice__card"><img src="./assets/whatsapp-item-02.webp" width="736" height="1308" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Arreglo 6 rosas + peluche</strong><span>₡35 500</span></span></span></label>
+                <label class="product-choice"><input type="radio" name="product" value="arreglo-5-rosas-3-girasoles" /><span class="product-choice__card"><img src="./assets/whatsapp-item-03-480.webp" width="360" height="480" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Arreglo 5 rosas + 3 girasoles</strong><span>₡32 500</span></span></span></label>
+                <label class="product-choice"><input type="radio" name="product" value="ramo-3-girasoles" /><span class="product-choice__card"><img src="./assets/whatsapp-item-04-480.webp" width="270" height="480" alt="" loading="lazy" decoding="async" /><span class="product-choice__copy"><strong>Ramo 3 girasoles</strong><span>₡10 500</span></span></span></label>
               </div>
               <div class="step-actions step-actions--end">
-                <button class="button button--rose" type="button" data-step-next>Contar mi idea <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+                <button class="button button--rose" type="button" data-step-next>Continuar <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
               </div>
             </fieldset>
 
             <fieldset class="step-panel" data-step-panel="1" hidden>
               <legend class="visually-hidden">Paso 2: tu idea</legend>
-              <h4 class="step-title" tabindex="-1" data-step-heading>¿Qué te gustaría cambiar o agregar?</h4>
-              <p class="form-hint">Contanos los detalles a tu manera. La floristería te confirma qué opciones tiene disponibles.</p>
-              <label class="form-field form-field--wide"><span>Tu idea (opcional)</span><textarea name="request" rows="5" placeholder="Por ejemplo: cambiar algunos colores, agregar una tarjeta o consultar por otro detalle…"></textarea></label>
+              <h4 class="step-title" tabindex="-1" data-step-heading>¿Qué cambiarías?</h4>
+              <p class="form-hint">Podés conservar el diseño de la foto o pedir cambios.</p>
+              <label class="form-field form-field--wide"><span>Tu idea (opcional)</span><textarea name="request" rows="5" placeholder="Ej. Rosas blancas y una tarjeta"></textarea></label>
               <div class="step-actions">
                 <button class="button button--outline-dark" type="button" data-step-back>Volver</button>
-                <button class="button button--rose" type="button" data-step-next>Agregar entrega <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+                <button class="button button--rose" type="button" data-step-next>Continuar <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
               </div>
             </fieldset>
 
             <fieldset class="step-panel" data-step-panel="2" hidden>
               <legend class="visually-hidden">Paso 3: entrega</legend>
               <h4 class="step-title" tabindex="-1" data-step-heading>Detalles de entrega</h4>
-              <p class="form-hint">Opcional. La cobertura y el precio final se confirman con la floristería.</p>
+              <p class="form-hint">La fecha y la zona son opcionales.</p>
               <div class="detail-fields">
                 <label class="form-field"><span>Fecha deseada</span><input type="date" name="delivery-date" data-delivery-date /></label>
                 <label class="form-field"><span>Zona o distrito de entrega</span><input type="text" name="delivery-area" autocomplete="address-level2" placeholder="Ej. Quepos centro…" /></label>
@@ -442,13 +443,13 @@
 
             <fieldset class="step-panel summary-panel" data-step-panel="3" hidden>
               <legend class="visually-hidden">Paso 4: resumen</legend>
-              <h4 class="step-title" tabindex="-1" data-step-heading>Revisá tu idea</h4>
-              <p class="form-hint">Revisá los datos. WhatsApp se abrirá con el mensaje listo; vos decidís si lo enviás.</p>
+              <h4 class="step-title" tabindex="-1" data-step-heading>Revisá tu pedido</h4>
+              <p class="form-hint">En WhatsApp podés editar el mensaje antes de enviarlo.</p>
               <dl class="order-summary" data-order-summary aria-live="polite"></dl>
               <div class="step-actions">
                 <button class="button button--outline-dark" type="button" data-step-back>Editar</button>
                 <a class="button button--rose" href="https://wa.me/50627740091" target="_blank" rel="noopener noreferrer" data-order-whatsapp>
-                  Abrir en WhatsApp
+                  Ir a WhatsApp
                   <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
                 </a>
               </div>
