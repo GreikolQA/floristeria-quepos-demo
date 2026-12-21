@@ -261,6 +261,11 @@ img {
   background: transparent;
 }
 
+main {
+  position: relative;
+  z-index: 0;
+}
+
 .site-header {
   position: fixed;
   z-index: var(--z-sticky-nav);
@@ -428,10 +433,17 @@ img {
 .mobile-menu__panel {
   position: absolute;
   z-index: var(--z-dropdown);
-  inset-block-start: calc(100% + var(--space-xs));
-  inset-inline-end: 0;
-  display: grid;
-  width: min(22rem, calc(100% - var(--space-lg)));
+  top: 100%;
+  margin-top: 8px;
+  right: 0;
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  max-height: 70vh;
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-rule-2);
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-panel);
   background: var(--color-paper);
@@ -448,7 +460,18 @@ img {
   text-decoration: none;
 }
 
+.mobile-menu[open] summary {
+  background: var(--color-paper);
+  color: var(--color-leaf-deep);
+}
+
+.mobile-menu__panel a:focus-visible {
+  outline-color: var(--color-focus);
+  outline-offset: -2px;
+}
+
 .mobile-menu__panel a:last-child {
+  color: var(--color-rose-deep);
   border-bottom: 0;
 }
 
@@ -1999,7 +2022,7 @@ img {
 
   .hero-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-lg);
   }
 
   .hero-copy {
@@ -2017,7 +2040,8 @@ img {
   }
 
   .hero-actions {
-    margin-top: var(--space-lg);
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
   }
 
   .carousel-controls {
@@ -2034,20 +2058,53 @@ img {
     display: none;
   }
 
+  .site-header {
+    padding-inline: 0;
+  }
+
   .proof-strip__inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .proof-strip__item {
-    min-height: 64px;
-    justify-content: start;
-    padding-inline: var(--space-xs);
-    border-bottom: 1px solid var(--color-inverse-rule);
-    font-size: var(--text-xs);
+    min-height: 52px;
+    padding: var(--space-xs);
+    gap: var(--space-xs);
+    border: none;
+    text-underline-offset: 4px;
   }
 
-  .proof-strip__item:nth-child(odd) {
-    border-inline-start: 1px solid var(--color-inverse-rule);
+  .proof-strip__item:nth-child(2) {
+    border-inline-end: 1px solid var(--color-inverse-rule);
+  }
+
+  .proof-strip__inner span,
+  .closing-section,
+  .floating-whatsapp {
+    display: none;
+  }
+
+  .section-pad {
+    padding-block: var(--space-2xl);
+  }
+
+  .header-contact {
+    background: var(--color-rose);
+    width: 44px;
+    padding-inline: 0;
+  }
+
+  .header-contact span {
+    display: none;
+  }
+
+  .hero-actions .button {
+    padding-inline: var(--space-sm);
+    font-size: var(--text-sm);
+  }
+
+  .hero-actions .icon {
+    display: none;
   }
 
   .section-heading {
@@ -2095,6 +2152,7 @@ img {
   }
 
   .product-photo {
+    width: 100%;
     aspect-ratio: 4 / 5;
   }
 
@@ -2184,20 +2242,6 @@ img {
     flex-direction: column;
   }
 
-  .floating-whatsapp {
-    inset-block-end: var(--space-md);
-    width: 48px;
-    height: 48px;
-    min-height: 48px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 50%;
-  }
-
-  .floating-whatsapp span {
-    display: none;
-  }
-
   .quick-view__layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2212,7 +2256,20 @@ img {
   }
 }
 
-@media (max-width: 25rem) {
+@media (max-width: 34rem) {
+  .product-actions .text-button {
+    white-space: nowrap;
+    padding-inline: 0;
+  }
+
+  .product-tag {
+    display: none;
+  }
+
+  .wordmark img {
+    flex-shrink: 0;
+  }
+
   .wordmark__tagline {
     display: none;
   }
@@ -2224,15 +2281,6 @@ img {
   .header-inner {
     gap: var(--space-xs);
     padding-inline: var(--space-sm);
-  }
-
-  .header-contact {
-    width: 44px;
-    padding-inline: var(--space-xs);
-  }
-
-  .header-contact span {
-    display: none;
   }
 
   .mobile-menu summary {
@@ -2252,8 +2300,8 @@ img {
   }
 
   .product-actions {
-    align-items: center;
-    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--space-xs);
   }
 
   .visit-contact li {
