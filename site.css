@@ -1177,34 +1177,13 @@ main {
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.1);
 }
 
-.customizer-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--color-inverse-rule-strong);
-}
-
-.customizer-heading h3 {
-  color: var(--color-paper);
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.step-label {
-  color: var(--color-paper-2);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-}
-
 .step-progress {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-sm);
-  margin-top: var(--space-lg);
 }
 
 .step-progress li {
@@ -1606,6 +1585,9 @@ main {
 }
 
 .visit-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
   gap: var(--space-sm);
   margin-top: var(--space-md);
@@ -2103,16 +2085,80 @@ main {
   }
 
   .category-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xs);
   }
 
   .category-chip {
+    justify-content: center;
     min-height: 44px;
     padding-inline: var(--space-sm);
   }
 
   .finder {
+    gap: var(--space-xs);
     width: 100%;
+  }
+
+  .filter-trigger {
+    padding-inline: var(--space-sm);
+    min-height: 48px;
+  }
+
+  .filter-trigger > svg:first-child {
+    display: none;
+  }
+
+  .field--search input {
+    padding-inline: 38px var(--space-xs);
+  }
+
+  .field--search .search-icon {
+    inset-inline-start: var(--space-sm);
+  }
+
+  .visit-actions .button,
+  .product-actions > * {
+    flex: 1 1 auto;
+  }
+
+  .step-actions .button--rose {
+    flex: 1 1 auto;
+  }
+
+  .step-actions .button--outline-dark {
+    border-color: transparent;
+    padding-inline: var(--space-xs);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .step-panel {
+    margin-top: var(--space-lg);
+  }
+
+  .step-title {
+    margin: 0;
+  }
+
+  .step-progress__name {
+    font-size: var(--text-xs);
+  }
+
+  .faq-question {
+    padding-block: var(--space-sm);
+  }
+
+  .product-actions .button {
+    background: var(--color-leaf-deep);
+    color: var(--color-paper);
+  }
+
+  .product-actions .button:hover {
+    background: var(--color-leaf);
+    color: var(--color-paper);
+
   }
 
   .filter-panel {
@@ -2171,7 +2217,7 @@ main {
 
   .step-progress li {
     flex-direction: column;
-    align-items: start;
+    align-items: center;
     gap: var(--space-xs);
   }
 

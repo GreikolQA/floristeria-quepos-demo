@@ -255,6 +255,10 @@ if (productGrid && productCards.length) {
     const activeSelections = [occasion !== "all", color !== "all", sortFilter.value !== "featured"].filter(Boolean).length;
     filterCount.textContent = activeSelections;
     filterCount.hidden = activeSelections === 0;
+    const filtered = activeSelections > 0 || activeCategory !== "all" || searchInput.value.trim() !== "";
+    resetButtons.forEach((button) => {
+      if (!emptyState.contains(button)) button.hidden = !filtered || count === 0;
+    });
   }
 
   [searchInput, occasionFilter, colorFilter, sortFilter].forEach((control) => {
@@ -543,7 +547,7 @@ if (personalizer) {
   }
 
   function renderLiveSummary() {
-    liveSummary.hidden = activeStep === panels.length - 1;
+    liveSummary.hidden = activeStep === 0 || activeStep === panels.length - 1;
     if (liveSummary.hidden) return;
 
     const order = readOrder();
