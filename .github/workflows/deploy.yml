@@ -37,7 +37,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build site
-        run: pnpm run build -- --base=/floristeria-quepos-demo/
+        run: pnpm run build --base=/floristeria-quepos-demo/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
