@@ -40,7 +40,7 @@ if (floatingWhatsApp) {
     ".visit-panel .button",
     ".visit-waze",
     ".visit-contact a",
-    ".footer-contact a",
+    ".footer-bottom a",
     ".text-link",
     ".back-to-top",
   ].join(", ");
